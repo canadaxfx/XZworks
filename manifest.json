@@ -1,0 +1,17 @@
+{
+  "name": "Screen Arts of Xiao Zhan · 肖战演出全览",
+  "short_name": "XZWorks",
+  "description": "Xiao Zhan's complete screen works — dramas, films, music and variety shows. 肖战演出全览 · 剧集、电影、音乐与综艺。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f8ff",
+  "theme_color": "#120C0E",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

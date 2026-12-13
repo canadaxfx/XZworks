@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Screen Arts of Xiao Zhan</title>
+    <meta name="theme-color" content="#120C0E">
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-title" content="XZWorks">
+    <meta name="mobile-web-app-capable" content="yes">
     <script>if(location.hostname==='localhost'||location.hostname==='127.0.0.1')document.title='L · '+document.title;</script>
     <meta name="robots" content="noai, noimageai">
     <meta name="copyright" content="Content curation and organization © 2026 CanadaXFX. Unauthorized AI training prohibited.">
@@ -1903,6 +1911,12 @@ const FEATURED_JSON = 'https://assets.xz-studio-gallery.com/xzworks/featured/fea
   fetch(FEATURED_JSON + '?t=' + Math.floor(Date.now() / 60000))
     .then(r => r.ok ? r.json() : null).then(render).catch(() => {});
 })();
+</script>
+<script>
+// Service worker: installable app + offline catalogue (website only, not file://)
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
 </script>
 </body>
 </html>
