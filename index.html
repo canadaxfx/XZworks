@@ -1012,6 +1012,28 @@ header::before{display:none}
   .hero-strip .still{height:calc(100% - 40px);margin:20px 3px}
 }
 
+/* ── Compact header + quiet links, same size as XZYT (2026-12-17) ── */
+.hero-utility a{padding:5px 8px;font-size:11px;white-space:nowrap}
+header{height:190px;min-height:0}
+header .hero-strip{height:100%;border-top-width:3px;border-bottom-width:3px}
+header .hero-strip::before,header .hero-strip::after{height:17px;background-size:100% 8px;
+  background-image:repeating-linear-gradient(to right,transparent 0 4px,#DE8A63 4px 13px,transparent 13px 17px)}
+header .hero-strip .still{margin:21px 4px;height:calc(100% - 42px)}
+header .hero-content{padding-bottom:18px}
+header .hero-kicker{margin-bottom:6px}
+header .hero-title{font-size:34px;margin-bottom:4px}
+header .hero-zh{margin-bottom:6px}
+header .hero-play{margin-top:4px}
+@media(max-width:768px){
+  header{height:auto;min-height:200px}
+  header .hero-strip{top:50%}
+  header .hero-title{font-size:24px}
+  .hero-utility a{padding:4px 6px;font-size:10px}
+}
+@media(max-width:480px){
+  .hero-utility a{font-size:9px;padding:3px 4px}
+}
+
 /* ── Magnolia watermark ── */
 #mgLayer { position:absolute; inset:0; pointer-events:none; z-index:4; }
 .mg-slot { position:absolute; inset:0; display:none; }
@@ -1849,23 +1871,7 @@ const FEATURED_JSON = 'https://assets.xz-studio-gallery.com/xzworks/featured/fea
       btn.hidden = false;
       btn.onclick = () => open(hero);
     }
-    const f = cfg && cfg.featured;
-    if (!f || !f.video || (f.showOn && f.showOn.xzworks === false)) return;
-    const item = { video: f.video, poster: f.poster, links: f.links,
-                   title: [f.titleEn, f.titleZh].filter(Boolean).join(' · ') };
-    const slot = document.getElementById('featured-slot');
-    slot.innerHTML = `<div class="featured-card">
-      <div class="fc-media" role="button" tabindex="0" aria-label="播放"><img src="${esc(f.poster)}" alt="${esc(item.title)}" loading="lazy"></div>
-      <div class="fc-body">
-        <div class="fc-kicker">Featured · ${esc(f.occasion || '精选')}</div>
-        <h3 class="fc-title">${esc(f.titleEn || f.titleZh)}</h3>
-        <p class="fc-zh">${esc([f.titleEn ? f.titleZh : '', f.sub].filter(Boolean).join('  '))}</p>
-        <p class="fc-desc">${esc(f.desc)}</p>
-        <div class="fc-actions"><button type="button" class="fc-play">▶ 播放 Play</button>${linkHtml(f.links)}</div>
-      </div></div>`;
-    const media = slot.querySelector('.fc-media');
-    media.onclick = slot.querySelector('.fc-play').onclick = () => open(item);
-    media.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); } };
+    // the Featured card (cfg.featured) is no longer shown on XZWorks (2026-12-17, as on XZYT); featured.json is shared, left as it is
   }
 
   // the per-minute query string means a change shows up within a minute, without waiting on CDN/browser caches
