@@ -1034,6 +1034,25 @@ header .hero-play{margin-top:4px}
   .hero-utility a{font-size:9px;padding:3px 4px}
 }
 
+/* ── XZ Arts identity (2026-12-17): XZ Arts tag (same style as XZYT's) + a light sweep across the title ── */
+/* warm rainbow streak (pink -> red -> #911005 -> orange -> gold -> orange -> pink), chosen 2026-12-17 */
+.title-shine{--glow1:rgba(255,176,32,.9);--glow2:rgba(232,48,42,.8);
+  font:inherit;letter-spacing:inherit;
+  background:linear-gradient(105deg,#fff 0 30%,#FF5E8A 35%,#E8302A 39%,#911005 42%,#FF6A1A 46%,#FFB020 50%,#FFE066 53%,#FF8A3D 57%,#FF5E8A 61%,#fff 67% 100%);
+  background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;
+  animation:title-shine 6s ease-in-out infinite}
+@keyframes title-shine{
+  0%,64%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(255,190,70,0))}
+  82%{filter:drop-shadow(0 0 6px var(--glow1)) drop-shadow(0 0 18px var(--glow2))}
+  100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(255,190,70,0))}}
+@media(prefers-reduced-motion:reduce){.title-shine{animation:none}}
+.hero-title .brand-mark{display:inline-block;vertical-align:top;margin:5px 0 0 16px;padding:3px 6px 4px;line-height:1;
+  background:rgba(12,12,18,.9);border:1px solid rgba(255,255,255,.18);border-radius:4px;font-size:0;letter-spacing:0}
+.hero-title .brand-mark b{font:800 12px/1 Georgia,serif;color:#fff;letter-spacing:.02em}
+.hero-title .brand-mark b em{color:#CF6A3F;font-style:italic;font-weight:800}
+@media(max-width:768px){.hero-title .brand-mark{padding:2px 4px 3px;margin:3px 0 0 8px}.hero-title .brand-mark b{font-size:9px}}
+
 /* ── Magnolia watermark ── */
 #mgLayer { position:absolute; inset:0; pointer-events:none; z-index:4; }
 .mg-slot { position:absolute; inset:0; display:none; }
@@ -1182,7 +1201,7 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
 
         <div class="hero-content">
             <div class="hero-kicker"><strong>Xiao Zhan</strong> · Complete Works</div>
-            <h1 class="hero-title">Screen Arts of Xiao Zhan</h1>
+            <h1 class="hero-title"><span class="title-shine">Screen Arts of Xiao Zhan</span><sup class="brand-mark" aria-hidden="true"><b>XZ <em>Arts</em></b></sup></h1>
             <p class="hero-zh">肖战演出全览 · 剧集、电影、音乐与综艺</p>
             <button type="button" class="hero-play" id="hero-play" hidden>▶ 观看「光影足迹」<span> · Watch the reel</span></button>
         </div>
