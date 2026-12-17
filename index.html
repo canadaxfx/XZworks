@@ -1039,16 +1039,16 @@ header .hero-play{margin-top:4px}
 }
 
 /* ── XZ Arts identity (2026-12-17): XZ Arts tag (same style as XZYT's) + a light sweep across the title ── */
-/* warm rainbow streak (pink -> red -> #911005 -> orange -> gold -> orange -> pink), chosen 2026-12-17 */
+/* warm rainbow streak (pink -> red -> #911005 -> orange -> gold -> orange -> pink), chosen 2026-12-17; every 4 s, sweep ~2.8 s (was every 6 s, ~2.2 s) */
 .title-shine{--glow1:rgba(255,176,32,.9);--glow2:rgba(232,48,42,.8);
   font:inherit;letter-spacing:inherit;
   background:linear-gradient(105deg,#fff 0 30%,#FF5E8A 35%,#E8302A 39%,#911005 42%,#FF6A1A 46%,#FFB020 50%,#FFE066 53%,#FF8A3D 57%,#FF5E8A 61%,#fff 67% 100%);
   background-size:300% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;
-  animation:title-shine 6s ease-in-out infinite}
+  animation:title-shine 4s ease-in-out infinite}
 @keyframes title-shine{
-  0%,64%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(255,190,70,0))}
-  82%{filter:drop-shadow(0 0 6px var(--glow1)) drop-shadow(0 0 18px var(--glow2))}
+  0%,30%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(255,190,70,0))}
+  65%{filter:drop-shadow(0 0 6px var(--glow1)) drop-shadow(0 0 18px var(--glow2))}
   100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(255,190,70,0))}}
 @media(prefers-reduced-motion:reduce){.title-shine{animation:none}}
 .hero-title .brand-mark{display:inline-block;vertical-align:top;margin:5px 0 0 16px;padding:3px 6px 4px;line-height:1;
